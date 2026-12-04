@@ -1,0 +1,46 @@
+
+> watch-party@0.1.0 test:media
+> bash scripts/test-media.sh
+
+nginx: the configuration file /tmp/tmp.vdbf21QzwQ/run/nginx.conf syntax is ok
+nginx: configuration file /tmp/tmp.vdbf21QzwQ/run/nginx.conf test is successful
+PASS 1: status
+PASS 2: cmp
+PASS 3: header
+PASS 4: header
+PASS 5: status
+PASS 6: header
+PASS 7: header
+PASS 8: cmp
+PASS 9: status
+PASS 10: cmp
+PASS 11: status
+PASS 12: header
+PASS 13: status
+PASS 14: status
+PASS 15: header
+PASS 16: status
+PASS 17: status
+PASS 18: status
+PASS 19: status
+PASS 20: status
+PASS 21: status
+PASS 22: status
+PASS 23: status
+PASS 24: status
+PASS 25: status
+PASS 26: cmp
+PASS 27: test
+PASS 28: ffmpeg
+PASS 29: status
+PASS 30: status
+PASS 31: status
+PASS 32: status
+PASS 33: status
+PASS 34: status
+PASS 35: header
+PASS 36: header
+PASS 37: status
+PASS 38: cmp
+PASS: 38 checks. VLC physical-client test remains manual.
+2026/12/04 14:17:48 [notice] 3060#3060: signal process started

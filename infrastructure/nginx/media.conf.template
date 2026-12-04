@@ -1,0 +1,40 @@
+worker_processes 1;
+pid "@RUN@/nginx.pid";
+error_log /dev/null crit;
+events { worker_connections 256; }
+http {
+    access_log off;
+    server_tokens off;
+    sendfile on;
+    default_type application/octet-stream;
+    types { video/mp4 mp4; video/x-matroska mkv; }
+    client_body_temp_path "@RUN@/body";
+    proxy_temp_path "@RUN@/proxy";
+    fastcgi_temp_path "@RUN@/fastcgi";
+    uwsgi_temp_path "@RUN@/uwsgi";
+    scgi_temp_path "@RUN@/scgi";
+    server {
+        listen @BIND@:@PORT@;
+        @TLS@
+        server_name _;
+        autoindex off;
+        merge_slashes off;
+        add_header Cache-Control "private, no-store" always;
+        add_header X-Content-Type-Options nosniff always;
+        @SECURITY_HEADERS@
+        # Reject noncanonical raw paths before serving normalized URIs.
+        location = /health { return 200 "ok\n"; }
+        location ~ "^/movies/(?<filename>[A-Za-z0-9_-]+[.](?:mp4|mkv))$" {
+            if ($request_uri !~ "^/movies/[A-Za-z0-9_-]+[.](mp4|mkv)([?]|$)") { return 404; }
+            limit_except GET { deny all; }
+            secure_link $arg_token,$arg_expires;
+            secure_link_md5 "$secure_link_expires|$uri|@SECRET@";
+            if ($secure_link = "") { return 403; }
+            if ($secure_link = "0") { return 410; }
+            alias "@MEDIA@/$filename";
+            disable_symlinks on;
+            max_ranges 1;
+        }
+        location / { return 404; }
+    }
+}

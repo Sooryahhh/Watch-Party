@@ -1,0 +1,436 @@
+
+> watch-party@0.1.0 test
+> npm run build -w @watch/shared && npm run build -w @watch/agent && npm run build -w @watch/server && node --test tests/*.test.mjs
+
+
+> @watch/shared@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @watch/agent@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @watch/server@0.1.0 build
+> tsc -p tsconfig.json
+
+TAP version 13
+# Backend agent registered
+# Subtest: real Socket.IO: unauthorized agent and operator rejected, command and report delivered, disconnect reflected
+ok 1 - real Socket.IO: unauthorized agent and operator rejected, command and report delivered, disconnect reflected
+  ---
+  duration_ms: 2100.256399
+  type: 'test'
+  ...
+# Backend agent registered
+# Subtest: agent rejects replayed, expired, malformed and stale commands over real sockets
+ok 2 - agent rejects replayed, expired, malformed and stale commands over real sockets
+  ---
+  duration_ms: 162.280704
+  type: 'test'
+  ...
+# Backend agent registered
+# Backend disconnected
+# Backend agent registered
+# Subtest: agent reconnects and registers after unexpected transport closure
+ok 3 - agent reconnects and registers after unexpected transport closure
+  ---
+  duration_ms: 1438.832284
+  type: 'test'
+  ...
+# Subtest: health response validates
+ok 4 - health response validates
+  ---
+  duration_ms: 2.277514
+  type: 'test'
+  ...
+# Subtest: invalid positions rejected
+ok 5 - invalid positions rejected
+  ---
+  duration_ms: 0.710989
+  type: 'test'
+  ...
+# Subtest: incomplete room state rejected
+ok 6 - incomplete room state rejected
+  ---
+  duration_ms: 1.621748
+  type: 'test'
+  ...
+# Subtest: valid defaults
+ok 7 - valid defaults
+  ---
+  duration_ms: 35.862058
+  type: 'test'
+  ...
+# Subtest: short secret
+ok 8 - short secret
+  ---
+  duration_ms: 31.794572
+  type: 'test'
+  ...
+# Subtest: invalid secret
+ok 9 - invalid secret
+  ---
+  duration_ms: 35.279321
+  type: 'test'
+  ...
+# Subtest: external dev listener
+ok 10 - external dev listener
+  ---
+  duration_ms: 30.147716
+  type: 'test'
+  ...
+# Subtest: invalid bind
+ok 11 - invalid bind
+  ---
+  duration_ms: 54.535152
+  type: 'test'
+  ...
+# Subtest: fractional port
+ok 12 - fractional port
+  ---
+  duration_ms: 48.287549
+  type: 'test'
+  ...
+# Subtest: invalid port
+ok 13 - invalid port
+  ---
+  duration_ms: 29.514995
+  type: 'test'
+  ...
+# Subtest: invalid mode
+ok 14 - invalid mode
+  ---
+  duration_ms: 38.748266
+  type: 'test'
+  ...
+# Subtest: config injection
+ok 15 - config injection
+  ---
+  duration_ms: 29.923159
+  type: 'test'
+  ...
+# Subtest: overlapping directories
+ok 16 - overlapping directories
+  ---
+  duration_ms: 28.902875
+  type: 'test'
+  ...
+# Subtest: same directories
+ok 17 - same directories
+  ---
+  duration_ms: 37.05406
+  type: 'test'
+  ...
+# Subtest: missing TLS
+ok 18 - missing TLS
+  ---
+  duration_ms: 49.453902
+  type: 'test'
+  ...
+# Subtest: account validation, duplicate names, cookie security, login and logout
+ok 19 - account validation, duplicate names, cookie security, login and logout
+  ---
+  duration_ms: 260.738817
+  type: 'test'
+  ...
+# Subtest: private invitations, membership isolation, one room per account, host transfer
+ok 20 - private invitations, membership isolation, one room per account, host transfer
+  ---
+  duration_ms: 116.004329
+  type: 'test'
+  ...
+# Subtest: two authenticated room agents receive host commands, outsider excluded, signed catalog media only
+ok 21 - two authenticated room agents receive host commands, outsider excluded, signed catalog media only
+  ---
+  duration_ms: 309.535102
+  type: 'test'
+  ...
+# Backend agent registered
+# Subtest: existing desktop agent session registers in room mode and executes authenticated command
+ok 22 - existing desktop agent session registers in room mode and executes authenticated command
+  ---
+  duration_ms: 224.070082
+  type: 'test'
+  ...
+# Subtest: social socket rejects missing session, outsider and untrusted origin
+ok 23 - social socket rejects missing session, outsider and untrusted origin
+  ---
+  duration_ms: 182.209121
+  type: 'test'
+  ...
+# Subtest: chat broadcasts to members, server assigns identity, validation and history
+ok 24 - chat broadcasts to members, server assigns identity, validation and history
+  ---
+  duration_ms: 167.753276
+  type: 'test'
+  ...
+# Subtest: reactions, typing and presence stay isolated by room
+ok 25 - reactions, typing and presence stay isolated by room
+  ---
+  duration_ms: 289.757331
+  type: 'test'
+  ...
+# Subtest: voice signals require opt-in and same room, voice mute and leave update peers
+ok 26 - voice signals require opt-in and same room, voice mute and leave update peers
+  ---
+  duration_ms: 240.49066
+  type: 'test'
+  ...
+# Subtest: logout and membership removal immediately revoke chat sockets
+ok 27 - logout and membership removal immediately revoke chat sockets
+  ---
+  duration_ms: 118.288463
+  type: 'test'
+  ...
+# Subtest: voice membership rejects another active socket for the same account
+ok 28 - voice membership rejects another active socket for the same account
+  ---
+  duration_ms: 51.661842
+  type: 'test'
+  ...
+# Subtest: voice lounge enforces six simultaneous participants
+ok 29 - voice lounge enforces six simultaneous participants
+  ---
+  duration_ms: 304.824569
+  type: 'test'
+  ...
+# Subtest: authoritative clock progresses only while playing and not before schedule
+ok 30 - authoritative clock progresses only while playing and not before schedule
+  ---
+  duration_ms: 0.856658
+  type: 'test'
+  ...
+# Subtest: versioned scheduled pause freezes position at execution time, then resume continues
+ok 31 - versioned scheduled pause freezes position at execution time, then resume continues
+  ---
+  duration_ms: 0.280061
+  type: 'test'
+  ...
+# Subtest: scheduled seek preserves paused state; stopped timeline resets at zero
+ok 32 - scheduled seek preserves paused state; stopped timeline resets at zero
+  ---
+  duration_ms: 0.152009
+  type: 'test'
+  ...
+# Subtest: clock midpoint compensates arbitrary client clock offset and rejects high RTT
+ok 33 - clock midpoint compensates arbitrary client clock offset and rejects high RTT
+  ---
+  duration_ms: 0.262074
+  type: 'test'
+  ...
+# Subtest: correction uses signed drift, bounded speed, hard seek, and normal rate restoration
+ok 34 - correction uses signed drift, bounded speed, hard seek, and normal rate restoration
+  ---
+  duration_ms: 0.655505
+  type: 'test'
+  ...
+# Subtest: snapshot validation rejects malformed timeline, missing signed URL and invalid versions
+ok 35 - snapshot validation rejects malformed timeline, missing signed URL and invalid versions
+  ---
+  duration_ms: 2.828292
+  type: 'test'
+  ...
+# Subtest: agent waits for effective timestamp then late-joins at expected position
+ok 36 - agent waits for effective timestamp then late-joins at expected position
+  ---
+  duration_ms: 0.70486
+  type: 'test'
+  ...
+# Subtest: agent follows paused timeline, restores after VLC exits, and stops its matched media on room leave
+ok 37 - agent follows paused timeline, restores after VLC exits, and stops its matched media on room leave
+  ---
+  duration_ms: 0.381083
+  type: 'test'
+  ...
+# Subtest: independent failure backs off without altering shared state or another player
+ok 38 - independent failure backs off without altering shared state or another player
+  ---
+  duration_ms: 0.426511
+  type: 'test'
+  ...
+# Subtest: end of media does not cause endless reloads; leaving does not stop unrelated playback
+ok 39 - end of media does not cause endless reloads; leaving does not stop unrelated playback
+  ---
+  duration_ms: 0.48538
+  type: 'test'
+  ...
+# Subtest: VLC 3 playlist identity and fractional position checked locally; rate command verified
+ok 40 - VLC 3 playlist identity and fractional position checked locally; rate command verified
+  ---
+  duration_ms: 36.23638
+  type: 'test'
+  ...
+# Backend agent registered
+# Backend agent registered
+# Subtest: real Socket.IO synchronization: two room agents, late join, host-only timeline, recovery and isolated outsiders
+ok 41 - real Socket.IO synchronization: two room agents, late join, host-only timeline, recovery and isolated outsiders
+  ---
+  duration_ms: 7300.858321
+  type: 'test'
+  ...
+# Subtest: stalled VLC sample is reported as suspected buffering without issuing repeated correction
+ok 42 - stalled VLC sample is reported as suspected buffering without issuing repeated correction
+  ---
+  duration_ms: 0.434003
+  type: 'test'
+  ...
+# Subtest: agent does not execute a pending state once its connection generation is revoked
+ok 43 - agent does not execute a pending state once its connection generation is revoked
+  ---
+  duration_ms: 0.238098
+  type: 'test'
+  ...
+# Subtest: reject non-loopback control host
+ok 44 - reject non-loopback control host
+  ---
+  duration_ms: 1.035276
+  type: 'test'
+  ...
+# Subtest: reject missing password
+ok 45 - reject missing password
+  ---
+  duration_ms: 0.113441
+  type: 'test'
+  ...
+# Subtest: reject invalid port
+ok 46 - reject invalid port
+  ---
+  duration_ms: 0.098509
+  type: 'test'
+  ...
+# Subtest: reject remote cleartext media origin
+ok 47 - reject remote cleartext media origin
+  ---
+  duration_ms: 0.177978
+  type: 'test'
+  ...
+# Subtest: status parsed and raw media metadata omitted
+ok 48 - status parsed and raw media metadata omitted
+  ---
+  duration_ms: 24.726385
+  type: 'test'
+  ...
+# Subtest: pause and resume are verified
+ok 49 - pause and resume are verified
+  ---
+  duration_ms: 12.42441
+  type: 'test'
+  ...
+# Subtest: seek and stop
+ok 50 - seek and stop
+  ---
+  duration_ms: 6.180723
+  type: 'test'
+  ...
+# Subtest: reject invalid seeks
+ok 51 - reject invalid seeks
+  ---
+  duration_ms: 3.643067
+  type: 'test'
+  ...
+# Subtest: wrong password rejected
+ok 52 - wrong password rejected
+  ---
+  duration_ms: 2.585898
+  type: 'test'
+  ...
+# Subtest: reject malformed status
+ok 53 - reject malformed status
+  ---
+  duration_ms: 4.36279
+  type: 'test'
+  ...
+# Subtest: reject redirects
+ok 54 - reject redirects
+  ---
+  duration_ms: 2.785488
+  type: 'test'
+  ...
+# Subtest: do not report ignored pause successful
+ok 55 - do not report ignored pause successful
+  ---
+  duration_ms: 1515.785706
+  type: 'test'
+  ...
+# Subtest: serialize concurrent controls
+ok 56 - serialize concurrent controls
+  ---
+  duration_ms: 4.817743
+  type: 'test'
+  ...
+# Subtest: reject untrusted or expired media
+ok 57 - reject untrusted or expired media
+  ---
+  duration_ms: 1.016168
+  type: 'test'
+  ...
+# Subtest: signed URL play stops previous media
+ok 58 - signed URL play stops previous media
+  ---
+  duration_ms: 3.143526
+  type: 'test'
+  ...
+# Subtest: reachable external VLC reused and never killed
+ok 59 - reachable external VLC reused and never killed
+  ---
+  duration_ms: 1.278232
+  type: 'test'
+  ...
+# Subtest: free port starts one managed player, then monitors readiness
+ok 60 - free port starts one managed player, then monitors readiness
+  ---
+  duration_ms: 0.535896
+  type: 'test'
+  ...
+# Subtest: occupied port never launches a competing VLC instance
+ok 61 - occupied port never launches a competing VLC instance
+  ---
+  duration_ms: 0.325759
+  type: 'test'
+  ...
+# Subtest: managed crash backs off then launches again
+ok 62 - managed crash backs off then launches again
+  ---
+  duration_ms: 0.517878
+  type: 'test'
+  ...
+# Subtest: launch error retries with backoff; no rapid respawn
+ok 63 - launch error retries with backoff; no rapid respawn
+  ---
+  duration_ms: 0.367022
+  type: 'test'
+  ...
+# Subtest: transient API failure does not kill a live managed VLC
+ok 64 - transient API failure does not kill a live managed VLC
+  ---
+  duration_ms: 0.257668
+  type: 'test'
+  ...
+# Subtest: shutdown during asynchronous port probe prevents launch
+ok 65 - shutdown during asynchronous port probe prevents launch
+  ---
+  duration_ms: 0.292329
+  type: 'test'
+  ...
+# Subtest: port probe rejects occupied loopback port
+ok 66 - port probe rejects occupied loopback port
+  ---
+  duration_ms: 16.107457
+  type: 'test'
+  ...
+# Subtest: explicit nonexistent or relative binary rejected
+ok 67 - explicit nonexistent or relative binary rejected
+  ---
+  duration_ms: 0.359561
+  type: 'test'
+  ...
+1..67
+# tests 67
+# suites 0
+# pass 67
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8941.262618

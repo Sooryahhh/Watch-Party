@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: valid defaults
+ok 1 - valid defaults
+  ---
+  duration_ms: 38.113521
+  type: 'test'
+  ...
+# Subtest: short secret
+ok 2 - short secret
+  ---
+  duration_ms: 38.65562
+  type: 'test'
+  ...
+# Subtest: invalid secret
+ok 3 - invalid secret
+  ---
+  duration_ms: 38.225716
+  type: 'test'
+  ...
+# Subtest: external dev listener
+ok 4 - external dev listener
+  ---
+  duration_ms: 32.207076
+  type: 'test'
+  ...
+# Subtest: invalid bind
+ok 5 - invalid bind
+  ---
+  duration_ms: 30.456757
+  type: 'test'
+  ...
+# Subtest: fractional port
+ok 6 - fractional port
+  ---
+  duration_ms: 29.313431
+  type: 'test'
+  ...
+# Subtest: invalid port
+ok 7 - invalid port
+  ---
+  duration_ms: 29.54971
+  type: 'test'
+  ...
+# Subtest: invalid mode
+ok 8 - invalid mode
+  ---
+  duration_ms: 30.092595
+  type: 'test'
+  ...
+# Subtest: config injection
+ok 9 - config injection
+  ---
+  duration_ms: 49.387286
+  type: 'test'
+  ...
+# Subtest: overlapping directories
+ok 10 - overlapping directories
+  ---
+  duration_ms: 31.649365
+  type: 'test'
+  ...
+# Subtest: same directories
+ok 11 - same directories
+  ---
+  duration_ms: 35.088242
+  type: 'test'
+  ...
+# Subtest: missing TLS
+ok 12 - missing TLS
+  ---
+  duration_ms: 27.97905
+  type: 'test'
+  ...
+# Subtest: reject non-loopback control host
+ok 13 - reject non-loopback control host
+  ---
+  duration_ms: 1.0993
+  type: 'test'
+  ...
+# Subtest: reject missing password
+ok 14 - reject missing password
+  ---
+  duration_ms: 0.124744
+  type: 'test'
+  ...
+# Subtest: reject invalid port
+ok 15 - reject invalid port
+  ---
+  duration_ms: 0.138504
+  type: 'test'
+  ...
+# Subtest: reject remote cleartext media origin
+ok 16 - reject remote cleartext media origin
+  ---
+  duration_ms: 0.198683
+  type: 'test'
+  ...
+# Subtest: status parsed and raw media metadata omitted
+ok 17 - status parsed and raw media metadata omitted
+  ---
+  duration_ms: 28.570407
+  type: 'test'
+  ...
+# Subtest: pause and resume are verified
+ok 18 - pause and resume are verified
+  ---
+  duration_ms: 12.180892
+  type: 'test'
+  ...
+# Subtest: seek and stop
+ok 19 - seek and stop
+  ---
+  duration_ms: 7.501906
+  type: 'test'
+  ...
+# Subtest: reject invalid seeks
+ok 20 - reject invalid seeks
+  ---
+  duration_ms: 4.297894
+  type: 'test'
+  ...
+# Subtest: wrong password rejected
+ok 21 - wrong password rejected
+  ---
+  duration_ms: 2.834698
+  type: 'test'
+  ...
+# Subtest: reject malformed status
+ok 22 - reject malformed status
+  ---
+  duration_ms: 5.756715
+  type: 'test'
+  ...
+# Subtest: reject redirects
+ok 23 - reject redirects
+  ---
+  duration_ms: 4.729601
+  type: 'test'
+  ...
+# Subtest: do not report ignored pause successful
+ok 24 - do not report ignored pause successful
+  ---
+  duration_ms: 1522.170321
+  type: 'test'
+  ...
+# Subtest: serialize concurrent controls
+ok 25 - serialize concurrent controls
+  ---
+  duration_ms: 7.238407
+  type: 'test'
+  ...
+# Subtest: reject untrusted or expired media
+ok 26 - reject untrusted or expired media
+  ---
+  duration_ms: 1.163154
+  type: 'test'
+  ...
+# Subtest: signed URL play stops previous media
+ok 27 - signed URL play stops previous media
+  ---
+  duration_ms: 3.713132
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1682.204144

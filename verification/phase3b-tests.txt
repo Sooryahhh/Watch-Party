@@ -1,0 +1,213 @@
+TAP version 13
+# Backend agent registered
+# Subtest: real Socket.IO: unauthorized agent and operator rejected, command and report delivered, disconnect reflected
+ok 1 - real Socket.IO: unauthorized agent and operator rejected, command and report delivered, disconnect reflected
+  ---
+  duration_ms: 2124.452818
+  type: 'test'
+  ...
+# Backend agent registered
+# Subtest: agent rejects replayed, expired, malformed and stale commands over real sockets
+ok 2 - agent rejects replayed, expired, malformed and stale commands over real sockets
+  ---
+  duration_ms: 165.133401
+  type: 'test'
+  ...
+# Backend agent registered
+# Backend disconnected
+# Backend agent registered
+# Subtest: agent reconnects and registers after unexpected transport closure
+ok 3 - agent reconnects and registers after unexpected transport closure
+  ---
+  duration_ms: 865.238067
+  type: 'test'
+  ...
+# Subtest: health response validates
+ok 4 - health response validates
+  ---
+  duration_ms: 1.763982
+  type: 'test'
+  ...
+# Subtest: invalid positions rejected
+ok 5 - invalid positions rejected
+  ---
+  duration_ms: 0.566065
+  type: 'test'
+  ...
+# Subtest: incomplete room state rejected
+ok 6 - incomplete room state rejected
+  ---
+  duration_ms: 1.175153
+  type: 'test'
+  ...
+# Subtest: valid defaults
+ok 7 - valid defaults
+  ---
+  duration_ms: 41.313317
+  type: 'test'
+  ...
+# Subtest: short secret
+ok 8 - short secret
+  ---
+  duration_ms: 40.665771
+  type: 'test'
+  ...
+# Subtest: invalid secret
+ok 9 - invalid secret
+  ---
+  duration_ms: 31.091182
+  type: 'test'
+  ...
+# Subtest: external dev listener
+ok 10 - external dev listener
+  ---
+  duration_ms: 32.630295
+  type: 'test'
+  ...
+# Subtest: invalid bind
+ok 11 - invalid bind
+  ---
+  duration_ms: 31.057918
+  type: 'test'
+  ...
+# Subtest: fractional port
+ok 12 - fractional port
+  ---
+  duration_ms: 37.198537
+  type: 'test'
+  ...
+# Subtest: invalid port
+ok 13 - invalid port
+  ---
+  duration_ms: 32.499979
+  type: 'test'
+  ...
+# Subtest: invalid mode
+ok 14 - invalid mode
+  ---
+  duration_ms: 35.776381
+  type: 'test'
+  ...
+# Subtest: config injection
+ok 15 - config injection
+  ---
+  duration_ms: 28.169372
+  type: 'test'
+  ...
+# Subtest: overlapping directories
+ok 16 - overlapping directories
+  ---
+  duration_ms: 32.75078
+  type: 'test'
+  ...
+# Subtest: same directories
+ok 17 - same directories
+  ---
+  duration_ms: 32.516954
+  type: 'test'
+  ...
+# Subtest: missing TLS
+ok 18 - missing TLS
+  ---
+  duration_ms: 33.183267
+  type: 'test'
+  ...
+# Subtest: reject non-loopback control host
+ok 19 - reject non-loopback control host
+  ---
+  duration_ms: 0.929371
+  type: 'test'
+  ...
+# Subtest: reject missing password
+ok 20 - reject missing password
+  ---
+  duration_ms: 0.111024
+  type: 'test'
+  ...
+# Subtest: reject invalid port
+ok 21 - reject invalid port
+  ---
+  duration_ms: 0.095451
+  type: 'test'
+  ...
+# Subtest: reject remote cleartext media origin
+ok 22 - reject remote cleartext media origin
+  ---
+  duration_ms: 0.161769
+  type: 'test'
+  ...
+# Subtest: status parsed and raw media metadata omitted
+ok 23 - status parsed and raw media metadata omitted
+  ---
+  duration_ms: 26.860452
+  type: 'test'
+  ...
+# Subtest: pause and resume are verified
+ok 24 - pause and resume are verified
+  ---
+  duration_ms: 10.017533
+  type: 'test'
+  ...
+# Subtest: seek and stop
+ok 25 - seek and stop
+  ---
+  duration_ms: 7.060622
+  type: 'test'
+  ...
+# Subtest: reject invalid seeks
+ok 26 - reject invalid seeks
+  ---
+  duration_ms: 3.733185
+  type: 'test'
+  ...
+# Subtest: wrong password rejected
+ok 27 - wrong password rejected
+  ---
+  duration_ms: 2.81359
+  type: 'test'
+  ...
+# Subtest: reject malformed status
+ok 28 - reject malformed status
+  ---
+  duration_ms: 8.612141
+  type: 'test'
+  ...
+# Subtest: reject redirects
+ok 29 - reject redirects
+  ---
+  duration_ms: 3.216753
+  type: 'test'
+  ...
+# Subtest: do not report ignored pause successful
+ok 30 - do not report ignored pause successful
+  ---
+  duration_ms: 1514.92377
+  type: 'test'
+  ...
+# Subtest: serialize concurrent controls
+ok 31 - serialize concurrent controls
+  ---
+  duration_ms: 5.187975
+  type: 'test'
+  ...
+# Subtest: reject untrusted or expired media
+ok 32 - reject untrusted or expired media
+  ---
+  duration_ms: 1.054854
+  type: 'test'
+  ...
+# Subtest: signed URL play stops previous media
+ok 33 - signed URL play stops previous media
+  ---
+  duration_ms: 3.607836
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3471.252472

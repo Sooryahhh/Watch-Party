@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: watch-party
+    runtime: node
+    plan: free
+    autoDeployTrigger: off
+    buildCommand: npm ci --include=dev && npm run cloud:build
+    startCommand: npm run cloud:start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: '22.x'
+      - key: DEPLOY_MODE
+        value: cloud
+      - key: REQUIRE_DATABASE
+        value: 'true'
+      - key: COOKIE_SECURE
+        value: 'true'
+      - key: DATABASE_URL
+        sync: false
+      - key: MEDIA_PROVIDER
+        value: r2
+      - key: MEDIA_PUBLIC_URL
+        sync: false
+      - key: R2_BUCKET
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: ROOM_MEDIA_FILES
+        sync: false

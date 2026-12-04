@@ -1,0 +1,283 @@
+
+> watch-party@0.1.0 test
+> npm run build -w @watch/shared && npm run build -w @watch/agent && npm run build -w @watch/server && node --test tests/*.test.mjs
+
+
+> @watch/shared@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @watch/agent@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @watch/server@0.1.0 build
+> tsc -p tsconfig.json
+
+TAP version 13
+# Backend agent registered
+# Subtest: real Socket.IO: unauthorized agent and operator rejected, command and report delivered, disconnect reflected
+ok 1 - real Socket.IO: unauthorized agent and operator rejected, command and report delivered, disconnect reflected
+  ---
+  duration_ms: 2096.451044
+  type: 'test'
+  ...
+# Backend agent registered
+# Subtest: agent rejects replayed, expired, malformed and stale commands over real sockets
+ok 2 - agent rejects replayed, expired, malformed and stale commands over real sockets
+  ---
+  duration_ms: 166.521704
+  type: 'test'
+  ...
+# Backend agent registered
+# Backend disconnected
+# Backend agent registered
+# Subtest: agent reconnects and registers after unexpected transport closure
+ok 3 - agent reconnects and registers after unexpected transport closure
+  ---
+  duration_ms: 1268.792254
+  type: 'test'
+  ...
+# Subtest: health response validates
+ok 4 - health response validates
+  ---
+  duration_ms: 1.953259
+  type: 'test'
+  ...
+# Subtest: invalid positions rejected
+ok 5 - invalid positions rejected
+  ---
+  duration_ms: 0.559104
+  type: 'test'
+  ...
+# Subtest: incomplete room state rejected
+ok 6 - incomplete room state rejected
+  ---
+  duration_ms: 1.237013
+  type: 'test'
+  ...
+# Subtest: valid defaults
+ok 7 - valid defaults
+  ---
+  duration_ms: 39.063039
+  type: 'test'
+  ...
+# Subtest: short secret
+ok 8 - short secret
+  ---
+  duration_ms: 39.904921
+  type: 'test'
+  ...
+# Subtest: invalid secret
+ok 9 - invalid secret
+  ---
+  duration_ms: 30.632653
+  type: 'test'
+  ...
+# Subtest: external dev listener
+ok 10 - external dev listener
+  ---
+  duration_ms: 29.005144
+  type: 'test'
+  ...
+# Subtest: invalid bind
+ok 11 - invalid bind
+  ---
+  duration_ms: 37.866376
+  type: 'test'
+  ...
+# Subtest: fractional port
+ok 12 - fractional port
+  ---
+  duration_ms: 35.017597
+  type: 'test'
+  ...
+# Subtest: invalid port
+ok 13 - invalid port
+  ---
+  duration_ms: 42.218812
+  type: 'test'
+  ...
+# Subtest: invalid mode
+ok 14 - invalid mode
+  ---
+  duration_ms: 36.03112
+  type: 'test'
+  ...
+# Subtest: config injection
+ok 15 - config injection
+  ---
+  duration_ms: 31.504168
+  type: 'test'
+  ...
+# Subtest: overlapping directories
+ok 16 - overlapping directories
+  ---
+  duration_ms: 31.937156
+  type: 'test'
+  ...
+# Subtest: same directories
+ok 17 - same directories
+  ---
+  duration_ms: 30.680123
+  type: 'test'
+  ...
+# Subtest: missing TLS
+ok 18 - missing TLS
+  ---
+  duration_ms: 30.353531
+  type: 'test'
+  ...
+# Subtest: reject non-loopback control host
+ok 19 - reject non-loopback control host
+  ---
+  duration_ms: 1.162263
+  type: 'test'
+  ...
+# Subtest: reject missing password
+ok 20 - reject missing password
+  ---
+  duration_ms: 0.125014
+  type: 'test'
+  ...
+# Subtest: reject invalid port
+ok 21 - reject invalid port
+  ---
+  duration_ms: 0.173175
+  type: 'test'
+  ...
+# Subtest: reject remote cleartext media origin
+ok 22 - reject remote cleartext media origin
+  ---
+  duration_ms: 0.205373
+  type: 'test'
+  ...
+# Subtest: status parsed and raw media metadata omitted
+ok 23 - status parsed and raw media metadata omitted
+  ---
+  duration_ms: 25.6924
+  type: 'test'
+  ...
+# Subtest: pause and resume are verified
+ok 24 - pause and resume are verified
+  ---
+  duration_ms: 11.540962
+  type: 'test'
+  ...
+# Subtest: seek and stop
+ok 25 - seek and stop
+  ---
+  duration_ms: 8.081422
+  type: 'test'
+  ...
+# Subtest: reject invalid seeks
+ok 26 - reject invalid seeks
+  ---
+  duration_ms: 4.362681
+  type: 'test'
+  ...
+# Subtest: wrong password rejected
+ok 27 - wrong password rejected
+  ---
+  duration_ms: 3.029666
+  type: 'test'
+  ...
+# Subtest: reject malformed status
+ok 28 - reject malformed status
+  ---
+  duration_ms: 4.762921
+  type: 'test'
+  ...
+# Subtest: reject redirects
+ok 29 - reject redirects
+  ---
+  duration_ms: 3.047282
+  type: 'test'
+  ...
+# Subtest: do not report ignored pause successful
+ok 30 - do not report ignored pause successful
+  ---
+  duration_ms: 1514.073078
+  type: 'test'
+  ...
+# Subtest: serialize concurrent controls
+ok 31 - serialize concurrent controls
+  ---
+  duration_ms: 5.883052
+  type: 'test'
+  ...
+# Subtest: reject untrusted or expired media
+ok 32 - reject untrusted or expired media
+  ---
+  duration_ms: 1.086682
+  type: 'test'
+  ...
+# Subtest: signed URL play stops previous media
+ok 33 - signed URL play stops previous media
+  ---
+  duration_ms: 3.979396
+  type: 'test'
+  ...
+# Subtest: reachable external VLC reused and never killed
+ok 34 - reachable external VLC reused and never killed
+  ---
+  duration_ms: 1.169744
+  type: 'test'
+  ...
+# Subtest: free port starts one managed player, then monitors readiness
+ok 35 - free port starts one managed player, then monitors readiness
+  ---
+  duration_ms: 0.771958
+  type: 'test'
+  ...
+# Subtest: occupied port never launches a competing VLC instance
+ok 36 - occupied port never launches a competing VLC instance
+  ---
+  duration_ms: 0.415272
+  type: 'test'
+  ...
+# Subtest: managed crash backs off then launches again
+ok 37 - managed crash backs off then launches again
+  ---
+  duration_ms: 0.63782
+  type: 'test'
+  ...
+# Subtest: launch error retries with backoff; no rapid respawn
+ok 38 - launch error retries with backoff; no rapid respawn
+  ---
+  duration_ms: 0.491965
+  type: 'test'
+  ...
+# Subtest: transient API failure does not kill a live managed VLC
+ok 39 - transient API failure does not kill a live managed VLC
+  ---
+  duration_ms: 0.306311
+  type: 'test'
+  ...
+# Subtest: shutdown during asynchronous port probe prevents launch
+ok 40 - shutdown during asynchronous port probe prevents launch
+  ---
+  duration_ms: 0.363836
+  type: 'test'
+  ...
+# Subtest: port probe rejects occupied loopback port
+ok 41 - port probe rejects occupied loopback port
+  ---
+  duration_ms: 15.299923
+  type: 'test'
+  ...
+# Subtest: explicit nonexistent or relative binary rejected
+ok 42 - explicit nonexistent or relative binary rejected
+  ---
+  duration_ms: 0.372549
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3812.777909

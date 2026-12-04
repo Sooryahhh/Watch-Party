@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: valid defaults
+ok 1 - valid defaults
+  ---
+  duration_ms: 45.64005
+  type: 'test'
+  ...
+# Subtest: short secret
+ok 2 - short secret
+  ---
+  duration_ms: 29.925501
+  type: 'test'
+  ...
+# Subtest: invalid secret
+ok 3 - invalid secret
+  ---
+  duration_ms: 31.134133
+  type: 'test'
+  ...
+# Subtest: external dev listener
+ok 4 - external dev listener
+  ---
+  duration_ms: 50.283002
+  type: 'test'
+  ...
+# Subtest: invalid bind
+ok 5 - invalid bind
+  ---
+  duration_ms: 35.310997
+  type: 'test'
+  ...
+# Subtest: fractional port
+ok 6 - fractional port
+  ---
+  duration_ms: 29.704647
+  type: 'test'
+  ...
+# Subtest: invalid port
+ok 7 - invalid port
+  ---
+  duration_ms: 33.782977
+  type: 'test'
+  ...
+# Subtest: invalid mode
+ok 8 - invalid mode
+  ---
+  duration_ms: 27.581316
+  type: 'test'
+  ...
+# Subtest: config injection
+ok 9 - config injection
+  ---
+  duration_ms: 66.495214
+  type: 'test'
+  ...
+# Subtest: overlapping directories
+ok 10 - overlapping directories
+  ---
+  duration_ms: 31.719626
+  type: 'test'
+  ...
+# Subtest: same directories
+ok 11 - same directories
+  ---
+  duration_ms: 32.589427
+  type: 'test'
+  ...
+# Subtest: missing TLS
+ok 12 - missing TLS
+  ---
+  duration_ms: 30.004338
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 526.685685

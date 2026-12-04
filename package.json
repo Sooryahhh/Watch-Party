@@ -1,0 +1,42 @@
+{
+  "name": "watch-party",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run build -w @watch/shared && concurrently -k -n server,web \"npm run dev -w @watch/server\" \"npm run dev -w @watch/web\"",
+    "build": "npm run build -w @watch/shared && npm run build -w @watch/server && npm run build -w @watch/agent && npm run build -w @watch/web",
+    "typecheck": "npm run build -w @watch/shared && npm run typecheck --workspaces --if-present",
+    "test": "npm run build -w @watch/shared && npm run build -w @watch/agent && npm run build -w @watch/server && node --test tests/*.test.mjs",
+    "dev:agent": "npm run build -w @watch/shared && npm run dev -w @watch/agent",
+    "media:config": "node scripts/media-config.mjs",
+    "media:sign": "node scripts/sign-media-url.mjs",
+    "test:media": "bash scripts/test-media.sh",
+    "test:agent": "npm run build -w @watch/agent && node --test tests/vlc-controller.test.mjs",
+    "agent:control": "node scripts/agent-control.mjs",
+    "agent:setup": "node scripts/agent-dev-setup.mjs",
+    "room:setup": "node scripts/room-setup.mjs",
+    "sync:setup": "node scripts/sync-setup.mjs",
+    "cloud:agent": "node scripts/cloud-agent-setup.mjs",
+    "cloud:build": "npm run build -w @watch/shared && npm run build -w @watch/server && npm run build -w @watch/web",
+    "cloud:start": "npm run start -w @watch/server"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "~5.8.3"
+  },
+  "overrides": {
+    "ws": "8.23.1",
+    "engine.io-client": {
+      "ws": "8.23.1"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+npm install: EAI_AGAIN resolving registry.npmjs.org
+Full typecheck/build/audit not executed because dependencies unavailable. VLC executable unavailable.

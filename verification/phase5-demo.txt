@@ -1,0 +1,6 @@
+nginx: the configuration file /tmp/wp-sync.Rt3broMq/run/nginx.conf syntax is ok
+nginx: configuration file /tmp/wp-sync.Rt3broMq/run/nginx.conf test is successful
+Demo media running at http://127.0.0.1:18081 (signed links only). Keep this terminal open. Ctrl+C stops it.
+
+Signed byte range HTTP status: 206
+Unsigned HTTP status: 403

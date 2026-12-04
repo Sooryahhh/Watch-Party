@@ -1,0 +1,63 @@
+
+> watch-party@0.1.0 build
+> npm run build -w @watch/shared && npm run build -w @watch/server && npm run build -w @watch/agent && npm run build -w @watch/web
+
+
+> @watch/shared@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @watch/server@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @watch/agent@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @watch/web@0.1.0 build
+> tsc --noEmit && vite build
+
+/mnt/data/phase6-work/watch-party/node_modules/rollup/dist/native.js:124
+		throw new Error(
+		      ^
+
+Error: Cannot find module @rollup/rollup-linux-x64-gnu. npm has a bug related to optional dependencies (https://github.com/npm/cli/issues/4828). Please try `npm i` again after removing both package-lock.json and node_modules directory.
+    at requireWithFriendlyError (/mnt/data/phase6-work/watch-party/node_modules/rollup/dist/native.js:124:9)
+    at Object.<anonymous> (/mnt/data/phase6-work/watch-party/node_modules/rollup/dist/native.js:133:22)
+    at Module._compile (node:internal/modules/cjs/loader:1730:14)
+    at Object..js (node:internal/modules/cjs/loader:1895:10)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at cjsLoader (node:internal/modules/esm/translators:266:5)
+    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {
+  [cause]: Error: Cannot find module '@rollup/rollup-linux-x64-gnu'
+  Require stack:
+  - /mnt/data/phase6-work/watch-party/node_modules/rollup/dist/native.js
+      at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+      at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+      at Function._load (node:internal/modules/cjs/loader:1211:37)
+      at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+      at Module.require (node:internal/modules/cjs/loader:1487:12)
+      at require (node:internal/modules/helpers:135:16)
+      at requireWithFriendlyError (/mnt/data/phase6-work/watch-party/node_modules/rollup/dist/native.js:102:10)
+      at Object.<anonymous> (/mnt/data/phase6-work/watch-party/node_modules/rollup/dist/native.js:133:22) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [
+      '/mnt/data/phase6-work/watch-party/node_modules/rollup/dist/native.js'
+    ]
+  }
+}
+
+Node.js v22.16.0
+npm error Lifecycle script `build` failed with error:
+npm error code 1
+npm error path /mnt/data/phase6-work/watch-party/apps/web
+npm error workspace @watch/web@0.1.0
+npm error location /mnt/data/phase6-work/watch-party/apps/web
+npm error command failed
+npm error command sh -c tsc --noEmit && vite build

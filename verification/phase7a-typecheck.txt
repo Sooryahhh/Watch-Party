@@ -1,0 +1,24 @@
+
+> watch-party@0.1.0 typecheck
+> npm run build -w @watch/shared && npm run typecheck --workspaces --if-present
+
+
+> @watch/shared@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @watch/server@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+
+> @watch/agent@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+
+> @watch/web@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+
+> @watch/shared@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json
+

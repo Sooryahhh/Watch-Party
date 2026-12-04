@@ -1,0 +1,11 @@
+import { createHash } from 'node:crypto';
+import { config } from './media-config.mjs';
+const c=config();
+const name=process.argv[2]; const ttl=Number(process.argv[3] || 3600);
+if (!/^[A-Za-z0-9_-]+\.(mp4|mkv)$/.test(name || '') || !Number.isInteger(ttl) || ttl<1 || ttl>86400) throw Error('Usage: sign-media-url.mjs filename.mp4 [TTL seconds 1–86400]');
+const uri='/movies/'+name, expires=Math.floor(Date.now()/1000)+ttl;
+const token=createHash('md5').update(`${expires}|${uri}|${c.secret}`).digest('base64url');
+const base=process.env.MEDIA_PUBLIC_URL || `http://127.0.0.1:${c.port}`;
+const url=new URL(base);
+if ((c.mode==='production' && url.protocol!=='https:') || !['http:','https:'].includes(url.protocol) || url.username || url.password || url.pathname!=='/' || url.search || url.hash) throw Error('Invalid public origin');
+console.log(`${url.origin}${uri}?token=${token}&expires=${expires}`);

@@ -1,0 +1,28 @@
+
+> watch-party@0.1.0 build
+> npm run build -w @watch/shared && npm run build -w @watch/server && npm run build -w @watch/agent && npm run build -w @watch/web
+
+
+> @watch/shared@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @watch/server@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @watch/agent@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @watch/web@0.1.0 build
+> tsc --noEmit && vite build
+
+sh: 1: vite: Permission denied
+npm error Lifecycle script `build` failed with error:
+npm error code 127
+npm error path /mnt/data/phase3c-work/watch-party/apps/web
+npm error workspace @watch/web@0.1.0
+npm error location /mnt/data/phase3c-work/watch-party/apps/web
+npm error command failed
+npm error command sh -c tsc --noEmit && vite build
