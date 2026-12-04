@@ -1,0 +1,8 @@
+# Phase 9B — TMDB metadata discovery
+Apply over phase9-streaming after Phase 9A. No database migration or new npm dependency. The current curated and approved media catalogues remain available if metadata is disabled or unavailable.
+
+1. Obtain an API Read Access Token from https://www.themoviedb.org/settings/api. Accept the applicable terms. Set `TMDB_READ_TOKEN` in the server environment (local apps/server/.env or Render secret environment variables later). Never place it in VITE_ variables, client code, Git, or chat.
+2. Optional `TMDB_MEDIA_MAP={"12345":"demo.mp4"}` maps exact TMDB movie IDs to existing approved filenames. Example ID is illustrative. Verify the same movie cut/version manually. Without this mapping dynamic results are discovery only. Existing approved media remains playable. Phase 9A external files also require independent agent approval.
+3. Run npm run typecheck && npm run build && npm test. Test authenticated discovery with and without token, search in Malayalam and all languages, page navigation, saved titles and approved playback. Search filters original language locally after upstream pagination, so pages can be empty. Saved dynamic titles retain metadata only across reload, not stale playback grants; search again to load current availability.
+4. Add the approved TMDB logo to the credits section before public deployment (https://developer.themoviedb.org/docs/faq). Text credit already included; noncommercial use subject to TMDB terms. No MovieBox stream integration, proxy, subtitle or quality selection is included here.
+5. Do not merge to main until real playback and full workspace checks pass. Render's existing writer lock issue remains a separate deployment concern.

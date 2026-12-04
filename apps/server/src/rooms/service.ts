@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { actionSchema, reportSchema, resultSchema, syncReportSchema, type AgentStatus, type Timeline, type SyncMetric } from '@watch/shared';
 import { writer,validateSnapshot,type Snapshot,type Store } from '../database/store.js';
 import { installSocial } from './social.js';
+import { createDiscovery, movieMappings } from '../media/discovery.js';
 import { mediaProvider } from '../media/provider.js';
 import { transition, serverNow } from '../synchronization/timeline.js';
 const derive=promisify(scrypt);
@@ -23,6 +24,7 @@ export function installRooms(app:Express,io:Server,env:NodeJS.ProcessEnv,origins
  if(hostedCatalog.some(n=>!filename.test(n)))throw Error('Invalid ROOM_MEDIA_FILES');
  const media=mediaProvider(env,hostedCatalog);
  const catalog=media.files;
+ const discovery=createDiscovery(env.TMDB_READ_TOKEN,movieMappings(env.TMDB_MEDIA_MAP,catalog));
  if(catalog.length>1000)throw Error('Media catalogue exceeds storage limit');
  const signed=(file:string)=>media.sign(file);
  app.get('/api/party/config',(_req,res)=>res.set('Cache-Control','no-store').json({mediaOrigin:media.origin,persistent:Boolean(persistence)}));
@@ -53,6 +55,12 @@ export function installRooms(app:Express,io:Server,env:NodeJS.ProcessEnv,origins
  app.get('/api/party/rooms/:id',guard,(req,res)=>{const r=member(req);if(!r){res.sendStatus(404);return;}res.json(view(r));});
  app.post('/api/party/rooms/:id/leave',guard,async(req,res)=>{const r=member(req);if(!r){res.sendStatus(404);return;}if(r.busy){res.sendStatus(409);return;}const uid=session(req)!.user.id;r.members.delete(uid);social.prune();if(!r.members.size){rooms.delete(r.id);codes.delete(r.code);social.removeRoom(r.id);}else if(r.host===uid)r.host=r.members.values().next().value!;await commit();res.json({ok:true});});
  app.get('/api/party/media',guard,(_req,res)=>res.json(catalog));
+ app.get('/api/party/discovery',guard,async(req,res)=>{
+  const {q='',language='ml',page='1'}=req.query;
+  if(typeof q!=='string'||q.length>100||(language!=='ml'&&language!=='all')||typeof page!=='string'||!/^([1-9]|10)$/.test(page)){res.sendStatus(400);return;}
+  res.set('Cache-Control','no-store');
+  try{res.json(await discovery.search(q.trim(),language==='ml',Number(page)));}catch{res.status(503).json({error:'Movie discovery temporarily unavailable'});}
+ });
  app.post('/api/party/device',guard,async(req,res)=>{const uid=session(req)!.user.id;if([...rooms.values()].some(r=>r.members.has(uid)&&r.busy)){res.sendStatus(409);return;}for(const [id,d] of devices)if(d.owner===uid){d.socket?.disconnect(true);devices.delete(id);}const token=secret(),id=randomUUID();devices.set(id,{id,owner:uid,tokenHash:hash(token),status:null,lastReport:null,sequence:0});await commit();res.json({id,token});});
  const ns=io.of('/room-agent');
  ns.use((s,next)=>{const {token,deviceId}=s.handshake.auth;const d=typeof deviceId==='string'?devices.get(deviceId):undefined;if(!storage.healthy()||s.handshake.headers.origin||!d||typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token)||!timingSafeEqual(Buffer.from(hash(token)),Buffer.from(d.tokenHash))){next(Error('Unauthorized agent'));return;}next();});
