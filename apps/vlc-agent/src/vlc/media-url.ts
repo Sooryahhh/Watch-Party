@@ -1,5 +1,6 @@
 // Validate shape, origin and expiry locally. Object storage verifies signatures.
-export function validMediaUrl(u:URL,origin?:string,margin=0,now=Date.now()):boolean{
+export function validMediaUrl(u:URL,origin?:string,margin=0,now=Date.now(),approved:ReadonlySet<string>=new Set()):boolean{
+ if(u.protocol==='https:'&&!u.username&&!u.password&&!u.hash&&!u.search&&approved.has(u.href))return true;
  if(!origin||u.origin!==origin||u.username||u.password||u.hash||u.href.length>2048)return false;
  const q=u.searchParams,keys=[...q.keys()];if(new Set(keys).size!==keys.length)return false;
  if(/^\/movies\/[A-Za-z0-9_-]+\.(mp4|mkv)$/.test(u.pathname)){

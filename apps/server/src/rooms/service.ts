@@ -19,9 +19,11 @@ const roomName=z.object({name:z.string().trim().min(1).max(80)}).strict();
 const filename=/^[A-Za-z0-9_-]+\.(mp4|mkv)$/;
 export function installRooms(app:Express,io:Server,env:NodeJS.ProcessEnv,origins:Set<string>,persistence?:{initial:Snapshot;store:Store;onFailure:()=>void}){
  const users=new Map<string,User>(), names=new Map<string,User>(), sessions=new Map<string,{uid:string;expires:number}>(), rooms=new Map<string,Room>(), codes=new Map<string,Room>(), devices=new Map<string,Device>();
- const catalog=[...new Set((env.ROOM_MEDIA_FILES??'').split(',').map(s=>s.trim()).filter(Boolean))];
- if(catalog.some(n=>!filename.test(n)))throw Error('Invalid ROOM_MEDIA_FILES');
- const media=mediaProvider(env,catalog);
+ const hostedCatalog=[...new Set((env.ROOM_MEDIA_FILES??'').split(',').map(s=>s.trim()).filter(Boolean))];
+ if(hostedCatalog.some(n=>!filename.test(n)))throw Error('Invalid ROOM_MEDIA_FILES');
+ const media=mediaProvider(env,hostedCatalog);
+ const catalog=media.files;
+ if(catalog.length>1000)throw Error('Media catalogue exceeds storage limit');
  const signed=(file:string)=>media.sign(file);
  app.get('/api/party/config',(_req,res)=>res.set('Cache-Control','no-store').json({mediaOrigin:media.origin,persistent:Boolean(persistence)}));
  if(persistence){const initial=validateSnapshot(persistence.initial);for(const u of initial.users){const user={...u,password:Buffer.from(u.password,'hex')};users.set(user.id,user);names.set(user.name.toLowerCase(),user);}for(const v of initial.sessions)if(v.expires>Date.now())sessions.set(v.key,{uid:v.uid,expires:v.expires});for(const r of initial.rooms){const room:Room={...r,media:r.media&&catalog.includes(r.media)?r.media:null,members:new Set(),busy:false,timeline:null};rooms.set(r.id,room);codes.set(r.code,room);}for(const m of initial.members)rooms.get(m.room)!.members.add(m.uid);for(const d of initial.devices)devices.set(d.id,{...d,status:null,lastReport:null,sequence:0});}

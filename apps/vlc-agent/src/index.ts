@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import {externalMedia} from '@watch/shared';
 import { startSession } from './websocket/session.js';
 import { createSupervisor, findVlc } from './vlc/supervisor.js';
 import { createInterface } from 'node:readline/promises';
@@ -11,7 +12,7 @@ async function main() {
   const password = env.VLC_PASSWORD;
   if (!password) throw Error('Set VLC_PASSWORD in the agent configuration before running the agent');
   console.log(findVlc(env) ? 'VLC executable found' : 'VLC executable not found in standard locations; checking API anyway');
-  const vlc = new VLCController({host:env.VLC_HOST, port:Number(env.VLC_PORT ?? 8081), password, mediaOrigin:env.MEDIA_ORIGIN ?? 'http://127.0.0.1:8080'});
+  const vlc = new VLCController({host:env.VLC_HOST, port:Number(env.VLC_PORT ?? 8081), password, mediaOrigin:env.MEDIA_ORIGIN ?? 'http://127.0.0.1:8080', approvedExternal:new Set(externalMedia(env.EXTERNAL_MEDIA_URLS).values())});
   if (env.AGENT_TOKEN) {
     const supervisor=createSupervisor(vlc,env,password);
     const closeSession=startSession(vlc,env);

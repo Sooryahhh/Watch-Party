@@ -2,12 +2,13 @@ import { validMediaUrl } from './media-url.js';
 import { setTimeout as delay } from 'node:timers/promises';
 
 export type VLCStatus = { state: 'playing' | 'paused' | 'stopped' | 'unknown'; position: number; duration: number; rate: number };
-export type VLCOptions = { host?: string; port?: number; password: string; mediaOrigin?: string; timeoutMs?: number };
+export type VLCOptions = { host?: string; port?: number; password: string; mediaOrigin?: string; approvedExternal?: ReadonlySet<string>; timeoutMs?: number };
 export class VLCController {
   private readonly base: string;
   private readonly auth: string;
   private readonly origin?: string;
   private readonly timeout: number;
+  private readonly approvedExternal: ReadonlySet<string>;
   private lastPlaylistId: string | undefined;
   private lastFraction: number | undefined;
   private queue: Promise<unknown> = Promise.resolve();
@@ -19,6 +20,7 @@ export class VLCController {
     this.base = `http://127.0.0.1:${port}`;
     this.auth = 'Basic ' + Buffer.from(':' + options.password).toString('base64');
     this.timeout = options.timeoutMs ?? 3000;
+    this.approvedExternal = new Set(options.approvedExternal ?? []);
     if (!Number.isInteger(this.timeout) || this.timeout < 100 || this.timeout > 30000) throw Error('Invalid timeout');
     if (options.mediaOrigin) {
       const u = new URL(options.mediaOrigin);
@@ -65,7 +67,7 @@ export class VLCController {
       const tree: unknown = await response.json();
       const stack: unknown[] = [tree]; let visited=0;
       while(stack.length && visited++<10000){const n=stack.pop();if(!n||typeof n!=='object')continue;if(Array.isArray(n)){for(const c of n)stack.push(c);continue;}const item=n as Record<string,unknown>;
-        if(String(item.id)===id&&typeof item.uri==='string'){const actual=new URL(item.uri);matches=actual.origin===wanted.origin&&actual.pathname===wanted.pathname&&validMediaUrl(actual,this.origin,5);break;}
+        if(String(item.id)===id&&typeof item.uri==='string'){const actual=new URL(item.uri);matches=this.approvedExternal.has(wanted.href)?actual.href===wanted.href&&validMediaUrl(actual,this.origin,5,Date.now(),this.approvedExternal):actual.origin===wanted.origin&&actual.pathname===wanted.pathname&&validMediaUrl(actual,this.origin,5);break;}
         if(Array.isArray(item.children))stack.push(item.children);
       }
     } catch { throw Error('Unable to verify VLC media identity'); }
@@ -89,7 +91,7 @@ export class VLCController {
   play(url: string) { return this.serial(async () => {
     let u: URL;
     try { u = new URL(url); } catch { throw Error('Invalid media URL'); }
-    if (!validMediaUrl(u,this.origin)) throw Error('Invalid or expired signed media URL');
+    if (!validMediaUrl(u,this.origin,0,Date.now(),this.approvedExternal)) throw Error('Invalid or expired signed media URL');
     // Stop existing playback first so an old playing status cannot validate this request.
     await this.verify(await this.request('pl_stop'), s => s.state === 'stopped');
     return this.verify(await this.request('in_play', 'input', u.href), s => s.state === 'playing' && s.duration > 0);

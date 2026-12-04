@@ -1,9 +1,18 @@
 import {createHash,createHmac} from 'node:crypto';
+import {externalMedia} from '@watch/shared';
 const name=/^[A-Za-z0-9_-]+\.(mp4|mkv)$/;
 const hmac=(key:string|Buffer,data:string)=>createHmac('sha256',key).update(data).digest();
 const sha=(data:string)=>createHash('sha256').update(data).digest('hex');
 const encode=(s:string)=>encodeURIComponent(s).replace(/[!'()*]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase());
 export function mediaProvider(env:NodeJS.ProcessEnv,catalog:string[]){
+ const external=externalMedia(env.EXTERNAL_MEDIA_URLS);
+ if([...external.keys()].some(file=>catalog.includes(file)))throw Error('External media conflicts with hosted catalogue');
+ const hosted=hostedMediaProvider(env,catalog);
+ return {origin:hosted.origin,files:[...catalog,...external.keys()],sign(file:string,now=Date.now()){
+  return external.get(file)??hosted.sign(file,now);
+ }};
+}
+function hostedMediaProvider(env:NodeJS.ProcessEnv,catalog:string[]){
  const mode=env.MEDIA_PROVIDER??'nginx';
  const origin=new URL(env.MEDIA_PUBLIC_URL??'http://127.0.0.1:8080');
  if(origin.username||origin.password||origin.pathname!=='/'||origin.search||origin.hash||(origin.protocol!=='https:'&&!(origin.protocol==='http:'&&origin.hostname==='127.0.0.1')))throw Error('Invalid media origin');
